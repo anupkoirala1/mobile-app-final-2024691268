@@ -1,16 +1,182 @@
+
 import 'package:flutter/material.dart';
 
 import 'models/meal.dart';
 import 'screens/favorites_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
+import 'screens/meal_detail_screen.dart';
 import 'services/favorites_storage.dart';
 import 'services/meal_api.dart';
-import 'screens/meal_detail_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const RecipeExplorerApp());
+}
+
+class AppColors {
+  static const terracotta = Color(0xFFC45D43);
+  static const cream = Color(0xFFFAF7F2);
+  static const darkBackground = Color(0xFF171717);
+  static const darkSurface = Color(0xFF242424);
+}
+
+ThemeData _buildLightTheme() {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: AppColors.terracotta,
+    brightness: Brightness.light,
+    surface: AppColors.cream,
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: AppColors.cream,
+    fontFamily: 'Roboto',
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.cream,
+      foregroundColor: scheme.onSurface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      centerTitle: false,
+      titleTextStyle: TextStyle(
+        color: scheme.onSurface,
+        fontSize: 21,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    cardTheme: CardThemeData(
+      color: Colors.white,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: Colors.white,
+      indicatorColor: scheme.primaryContainer,
+      elevation: 0,
+      height: 70,
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        return TextStyle(
+          fontSize: 12,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w800
+              : FontWeight.w500,
+        );
+      }),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 14,
+        ),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: scheme.surfaceContainerHighest,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide(
+          color: scheme.primary,
+          width: 1.5,
+        ),
+      ),
+    ),
+    dividerTheme: DividerThemeData(
+      color: scheme.outlineVariant,
+      thickness: 0.7,
+    ),
+  );
+}
+
+ThemeData _buildDarkTheme() {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: const Color(0xFFE58A6D),
+    brightness: Brightness.dark,
+    surface: AppColors.darkSurface,
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: AppColors.darkBackground,
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.darkBackground,
+      foregroundColor: scheme.onSurface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      centerTitle: false,
+      titleTextStyle: TextStyle(
+        color: scheme.onSurface,
+        fontSize: 21,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    cardTheme: CardThemeData(
+      color: AppColors.darkSurface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: AppColors.darkSurface,
+      indicatorColor: scheme.primaryContainer,
+      elevation: 0,
+      height: 70,
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        return TextStyle(
+          fontSize: 12,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w800
+              : FontWeight.w500,
+        );
+      }),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 14,
+        ),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: scheme.surfaceContainerHighest,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide.none,
+      ),
+    ),
+    dividerTheme: DividerThemeData(
+      color: scheme.outlineVariant,
+      thickness: 0.7,
+    ),
+  );
 }
 
 class RecipeExplorerApp extends StatefulWidget {
@@ -23,6 +189,7 @@ class RecipeExplorerApp extends StatefulWidget {
 class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   final MealApi _api = MealApi();
   final FavoritesStorage _storage = FavoritesStorage();
+
   List<Meal> _favorites = [];
   bool _darkMode = false;
   bool _loadingFavorites = true;
@@ -34,27 +201,40 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   }
 
   Future<void> _loadFavorites() async {
-    final loaded = await _storage.loadFavorites();
-    if (!mounted) return;
-    setState(() {
-      _favorites = loaded;
-      _loadingFavorites = false;
-    });
+    try {
+      final loaded = await _storage.loadFavorites();
+
+      if (!mounted) return;
+
+      setState(() {
+        _favorites = loaded;
+        _loadingFavorites = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() => _loadingFavorites = false);
+    }
   }
 
   Future<void> _toggleFavorite(Meal meal) async {
     final exists = _favorites.any((item) => item.id == meal.id);
     final updated = [..._favorites];
+
     if (exists) {
       updated.removeWhere((item) => item.id == meal.id);
     } else {
       updated.add(meal);
     }
+
     setState(() => _favorites = updated);
+
     await _storage.saveFavorites(updated);
   }
 
-  bool _isFavorite(String id) => _favorites.any((meal) => meal.id == id);
+  bool _isFavorite(String id) {
+    return _favorites.any((meal) => meal.id == id);
+  }
 
   @override
   void dispose() {
@@ -68,28 +248,72 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
       title: 'FlavorFind',
       debugShowCheckedModeBanner: false,
       themeMode: _darkMode ? ThemeMode.dark : ThemeMode.light,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFDC6545)),
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFFFFBF8),
-        appBarTheme: const AppBarTheme(centerTitle: false),
-        cardTheme: CardThemeData(elevation: 1, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE98A6D), brightness: Brightness.dark),
-        useMaterial3: true,
-        cardTheme: CardThemeData(elevation: 1, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
-      ),
+      theme: _buildLightTheme(),
+      darkTheme: _buildDarkTheme(),
       home: _loadingFavorites
-          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          ? const _StartupScreen()
           : MainNavigation(
               api: _api,
               favorites: _favorites,
               onFavoriteToggle: _toggleFavorite,
               isFavorite: _isFavorite,
               darkMode: _darkMode,
-              onDarkModeChanged: (value) => setState(() => _darkMode = value),
+              onDarkModeChanged: (value) {
+                setState(() => _darkMode = value);
+              },
             ),
+    );
+  }
+}
+
+class _StartupScreen extends StatelessWidget {
+  const _StartupScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(
+                Icons.restaurant_menu_rounded,
+                color: colors.primary,
+                size: 40,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'FlavorFind',
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Discover something delicious.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+            ),
+            const SizedBox(height: 24),
+            const SizedBox(
+              width: 26,
+              height: 26,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -122,12 +346,15 @@ class _MainNavigationState extends State<MainNavigation> {
   Future<void> _randomMeal() async {
     try {
       final meal = await widget.api.fetchRandomMeal();
+
       if (!mounted) return;
+
       if (meal == null) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No random recipe was returned.')));
+        _showMessage('No random recipe was returned.');
         return;
       }
-      Navigator.push(
+
+      await Navigator.push(
         context,
         MaterialPageRoute(
           builder: (_) => MealDetailScreen(
@@ -140,9 +367,17 @@ class _MainNavigationState extends State<MainNavigation> {
       );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not load a random recipe. Check your connection.')));
+        _showMessage(
+          'Could not load a random recipe. Check your connection.',
+        );
       }
     }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 
   void _showAbout() {
@@ -150,23 +385,57 @@ class _MainNavigationState extends State<MainNavigation> {
       context: context,
       applicationName: 'FlavorFind',
       applicationVersion: '1.0.0',
+      applicationIcon: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Icon(
+          Icons.restaurant_menu_rounded,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
       children: const [
         SizedBox(height: 12),
-        CircleAvatar(radius: 34, child: Icon(Icons.person, size: 38)),
+        CircleAvatar(
+          radius: 34,
+          child: Icon(Icons.person_rounded, size: 38),
+        ),
         SizedBox(height: 12),
-        Text('Student: Koirala Anup'),
+        Text(
+          'Student: Koirala Anup',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
+        SizedBox(height: 4),
         Text('Student ID: 2024691268'),
+        SizedBox(height: 12),
+        Text(
+          'FlavorFind helps you discover recipes, '
+          'explore cuisines and save your favorite meals.',
+        ),
         SizedBox(height: 8),
-        Text('Replace the profile icon with your own photo before submission.'),
+        Text('Mobile App Design — Final Project'),
       ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      HomeScreen(api: widget.api, onFavoriteToggle: widget.onFavoriteToggle, isFavorite: widget.isFavorite),
-      SearchScreen(api: widget.api, onFavoriteToggle: widget.onFavoriteToggle, isFavorite: widget.isFavorite),
+    final colors = Theme.of(context).colorScheme;
+
+    final List<Widget> pages = [
+      HomeScreen(
+        api: widget.api,
+        onFavoriteToggle: widget.onFavoriteToggle,
+        isFavorite: widget.isFavorite,
+      ),
+      SearchScreen(
+        api: widget.api,
+        onFavoriteToggle: widget.onFavoriteToggle,
+        isFavorite: widget.isFavorite,
+      ),
       FavoritesScreen(
         api: widget.api,
         favorites: widget.favorites,
@@ -174,43 +443,127 @@ class _MainNavigationState extends State<MainNavigation> {
         isFavorite: widget.isFavorite,
       ),
     ];
-    final titles = ['Discover recipes', 'Search recipes', 'Your favorites'];
+
+    final titles = [
+      'Discover recipes',
+      'Search recipes',
+      'Your favorites',
+    ];
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(titles[_index], style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(
+                Icons.restaurant_menu_rounded,
+                color: colors.primary,
+                size: 21,
+              ),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'FlavorFind',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 18,
+                    ),
+                  ),
+                  Text(
+                    titles[_index],
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
         actions: [
-          IconButton(tooltip: 'Random meal', onPressed: _randomMeal, icon: const Icon(Icons.shuffle)),
+          IconButton(
+            tooltip: 'Discover a random recipe',
+            onPressed: _randomMeal,
+            icon: const Icon(Icons.shuffle_rounded),
+          ),
           PopupMenuButton<String>(
+            tooltip: 'More options',
+            icon: const Icon(Icons.more_vert_rounded),
             onSelected: (value) {
-              if (value == 'theme') widget.onDarkModeChanged(!widget.darkMode);
-              if (value == 'about') _showAbout();
+              if (value == 'theme') {
+                widget.onDarkModeChanged(!widget.darkMode);
+              } else if (value == 'about') {
+                _showAbout();
+              }
             },
             itemBuilder: (_) => [
               PopupMenuItem(
                 value: 'theme',
-                child: Row(children: [
-                  Icon(widget.darkMode ? Icons.light_mode : Icons.dark_mode),
-                  const SizedBox(width: 10),
-                  Text(widget.darkMode ? 'Light mode' : 'Dark mode'),
-                ]),
+                child: Row(
+                  children: [
+                    Icon(
+                      widget.darkMode
+                          ? Icons.light_mode_rounded
+                          : Icons.dark_mode_rounded,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      widget.darkMode ? 'Light mode' : 'Dark mode',
+                    ),
+                  ],
+                ),
               ),
               const PopupMenuItem(
                 value: 'about',
-                child: Row(children: [Icon(Icons.info_outline), SizedBox(width: 10), Text('About')]),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline_rounded),
+                    SizedBox(width: 12),
+                    Text('About FlavorFind'),
+                  ],
+                ),
               ),
             ],
           ),
+          const SizedBox(width: 6),
         ],
       ),
-      body: IndexedStack(index: _index, children: pages),
+      body: IndexedStack(
+        index: _index,
+        children: pages,
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (value) => setState(() => _index = value),
+        onDestinationSelected: (value) {
+          setState(() => _index = value);
+        },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: 'Favorites'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_rounded),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border_rounded),
+            selectedIcon: Icon(Icons.favorite_rounded),
+            label: 'Favorites',
+          ),
         ],
       ),
     );
