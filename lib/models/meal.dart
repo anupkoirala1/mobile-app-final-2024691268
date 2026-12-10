@@ -1,3 +1,29 @@
+
+class MealIngredient {
+  final String name;
+  final String measure;
+
+  const MealIngredient({
+    required this.name,
+    required this.measure,
+  });
+
+  factory MealIngredient.fromJson(Map<String, dynamic> json) {
+    return MealIngredient(
+      name: (json['name'] ?? '').toString(),
+      measure: (json['measure'] ?? '').toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'measure': measure,
+      };
+
+  String get displayText =>
+      measure.trim().isEmpty ? name : '$measure $name';
+}
+
 class Meal {
   final String id;
   final String name;
@@ -6,7 +32,7 @@ class Meal {
   final String area;
   final String instructions;
   final String youtubeUrl;
-  final List<String> ingredients;
+  final List<MealIngredient> ingredients;
 
   const Meal({
     required this.id,
@@ -20,12 +46,22 @@ class Meal {
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
-    final ingredients = <String>[];
+    final ingredients = <MealIngredient>[];
+
     for (var i = 1; i <= 20; i++) {
-      final name = json['strIngredient$i']?.toString().trim() ?? '';
-      final measure = json['strMeasure$i']?.toString().trim() ?? '';
+      final name =
+          (json['strIngredient$i'] ?? '').toString().trim();
+
+      final measure =
+          (json['strMeasure$i'] ?? '').toString().trim();
+
       if (name.isNotEmpty && name.toLowerCase() != 'null') {
-        ingredients.add(measure.isEmpty ? name : '$measure $name');
+        ingredients.add(
+          MealIngredient(
+            name: name,
+            measure: measure.toLowerCase() == 'null' ? '' : measure,
+          ),
+        );
       }
     }
 
@@ -49,10 +85,28 @@ class Meal {
         'strArea': area,
         'strInstructions': instructions,
         'strYoutube': youtubeUrl,
-        'ingredients': ingredients,
+        'ingredients': ingredients.map((item) => item.toJson()).toList(),
       };
 
   factory Meal.fromStoredJson(Map<String, dynamic> json) {
+    final storedIngredients = json['ingredients'] as List<dynamic>? ?? [];
+
+    final ingredients = <MealIngredient>[];
+
+    for (final item in storedIngredients) {
+      if (item is Map<String, dynamic>) {
+        ingredients.add(MealIngredient.fromJson(item));
+      } else if (item is String) {
+        // Backward compatibility with the previous saved format.
+        ingredients.add(
+          MealIngredient(
+            name: item,
+            measure: '',
+          ),
+        );
+      }
+    }
+
     return Meal(
       id: (json['idMeal'] ?? '').toString(),
       name: (json['strMeal'] ?? '').toString(),
@@ -61,9 +115,7 @@ class Meal {
       area: (json['strArea'] ?? '').toString(),
       instructions: (json['strInstructions'] ?? '').toString(),
       youtubeUrl: (json['strYoutube'] ?? '').toString(),
-      ingredients: (json['ingredients'] as List<dynamic>? ?? [])
-          .map((item) => item.toString())
-          .toList(),
+      ingredients: ingredients,
     );
   }
 }
