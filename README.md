@@ -31,17 +31,17 @@ It uses TheMealDB REST API for recipe data and SharedPreferences for local favor
 
 3. Application Screenshots
 
-Home Screen
+![Home Screen](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/home.png)
 
-Recipe Categories
+![Categories](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/categories.png)
 
-Recipe Details
+![Recipe Details](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/recipe_detail.png)
 
-Search
+![Search](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/search.png)
 
-Favorites
+![Favorites](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/favorites.png)
 
-About
+![About](https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/about.png)
 
 4. Technologies Used
 
