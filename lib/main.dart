@@ -397,26 +397,31 @@ class _MainNavigationState extends State<MainNavigation> {
           color: Theme.of(context).colorScheme.primary,
         ),
       ),
-      children: const [
-        SizedBox(height: 12),
-        CircleAvatar(
-          radius: 34,
-          child: Icon(Icons.person_rounded, size: 38),
+      children: [
+        const SizedBox(height: 12),
+        Center(
+          child: Image.asset(
+            'assets/anup_avatar.png',
+            width: 150,
+            height: 180,
+            fit: BoxFit.contain,
+            alignment: Alignment.center,
+          ),
         ),
-        SizedBox(height: 12),
-        Text(
+        const SizedBox(height: 12),
+        const Text(
           'Student: Koirala Anup',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
-        SizedBox(height: 4),
-        Text('Student ID: 2024691268'),
-        SizedBox(height: 12),
-        Text(
+        const SizedBox(height: 4),
+        const Text('Student ID: 2024691268'),
+        const SizedBox(height: 12),
+        const Text(
           'FlavorFind helps you discover recipes, '
           'explore cuisines and save your favorite meals.',
         ),
-        SizedBox(height: 8),
-        Text('Mobile App Design — Final Project'),
+        const SizedBox(height: 8),
+        const Text('Mobile App Design — Final Project'),
       ],
     );
   }

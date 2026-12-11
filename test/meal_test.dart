@@ -66,7 +66,7 @@ void main() {
     });
 
     test('converts meal to JSON and restores saved meal', () {
-      final original = Meal(
+      final original = const Meal(
         id: '123',
         name: 'Chicken Curry',
         imageUrl: 'https://example.com/curry.jpg',

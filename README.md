@@ -1,97 +1,162 @@
 # FlavorFind – Recipe Explorer
 
-**Student:** Koirala Anup  
+**Student Name:** Koirala Anup  
 **Student ID:** 2024691268  
-**Course:** Mobile App Design (Flutter), Semester 2026-2
+**Course:** Mobile App Design – Flutter  
+**Semester:** 2026-2
 
-FlavorFind is a Flutter recipe discovery app using [TheMealDB](https://www.themealdb.com/).
+## About the Project
+
+FlavorFind is a Flutter-based recipe discovery application that helps users explore different food categories, search for recipes, view detailed cooking instructions, and save their favorite meals.
+
+The application uses TheMealDB REST API to retrieve recipe information.
 
 ## Features
 
-### Required
-- Browse meal categories in a grid.
-- Browse meals in a selected category.
-- View full recipe details, area, ingredients/measures, and instructions.
-- Search meals by name, including a clear no-results state.
-- Save and remove favorite meals; favorites persist with `shared_preferences`.
-- Bottom navigation: Home, Search, Favorites.
-- Loading, readable error, and retry states.
+### Core Features
 
-### Optional extensions included
-- Random Meal button.
-- Dark mode switch.
-- Filter by area is supported by the API service (`fetchMealsByArea`) and can be added to the UI.
-- Open a recipe's YouTube video from the detail screen.
-- Pull-to-refresh on category and meal-list screens.
+- Browse food categories with images and names.
+- Explore recipes by selected category.
+- View detailed recipe information.
+- Display recipe images, names, categories, areas, ingredients, measurements, and instructions.
+- Search recipes by name.
+- Display an appropriate message when no search results are found.
+- Add and remove favorite recipes.
+- Save favorites locally using SharedPreferences.
+- Keep favorite recipes available after restarting the application.
+- Bottom navigation for Home, Search, and Favorites.
+- Loading indicators and error messages.
+- Retry functionality when API requests fail.
 
-## Requirements
-- Flutter SDK (stable; Dart 3.4 or newer).
-- Android Studio or VS Code with Flutter/Dart extensions.
-- Android emulator or a physical device with internet access.
+### Additional Features
 
-## Setup
+- Random recipe discovery.
+- Light and dark themes.
+- YouTube recipe video links when available.
+- Pull-to-refresh functionality.
+- Professional Material 3 user interface.
+- About section with student information and profile image.
 
-This ZIP contains the app source and project configuration. To generate the standard Android/iOS platform folders on your computer, open a terminal in this folder and run:
+## Technologies Used
 
-```bash
-flutter create . --platforms=android,ios
-flutter pub get
-flutter run
-```
+| Technology | Purpose |
+|---|---|
+| Flutter | Mobile application framework |
+| Dart | Programming language |
+| TheMealDB API | Recipe data source |
+| HTTP | REST API communication |
+| SharedPreferences | Local favorites storage |
+| Material 3 | Application UI and theming |
+| Git and GitHub | Version control |
 
-If you only need Android, you can use:
-
-```bash
-flutter create . --platforms=android
-flutter pub get
-flutter run
-```
-
-The generated Android manifest should include internet permission. If it does not, add this line inside the `<manifest>` element and above `<application>` in `android/app/src/main/AndroidManifest.xml`:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET"/>
-```
-
-## Project structure
+## Project Structure
 
 ```text
 lib/
-  main.dart
-  models/
-    category.dart
-    meal.dart
-  services/
-    meal_api.dart
-    favorites_storage.dart
-  screens/
-    home_screen.dart
-    meal_list_screen.dart
-    meal_detail_screen.dart
-    search_screen.dart
-    favorites_screen.dart
-  widgets/
-    meal_card.dart
+├── main.dart
+├── models/
+│   ├── category.dart
+│   └── meal.dart
+├── services/
+│   ├── meal_api.dart
+│   └── favorites_storage.dart
+├── screens/
+│   ├── home_screen.dart
+│   ├── meal_list_screen.dart
+│   ├── meal_detail_screen.dart
+│   ├── search_screen.dart
+│   └── favorites_screen.dart
+└── widgets/
+    └── meal_card.dart
+
+assets/
+└── anup_avatar.png
+
+test/
+├── widget_test.dart
+└── meal_test.dart
 ```
 
-## API endpoints used
-- `categories.php`
-- `filter.php?c=...`
-- `lookup.php?i=...`
-- `search.php?s=...`
-- `random.php`
+## API Information
 
-Base URL: `https://www.themealdb.com/api/json/v1/1`
+FlavorFind uses TheMealDB API.
 
-## Before submitting
-1. Replace the About screen's profile icon with your own photo.
-2. Run `flutter --version` and add the exact version to this README.
-3. Run the app and add at least three screenshots to this README.
-4. Test favorites after fully closing and reopening the app.
-5. Test with internet disabled and confirm error/retry behavior.
-6. Run `flutter analyze` and fix warnings/errors.
-7. Make at least 10 meaningful Git commits and push them to your GitHub repository.
-8. Clone the repository into a fresh folder and test `flutter pub get` and `flutter run`.
+Base URL:
 
-## Important
-The instructor's project brief says you must understand and be able to explain every part of your code. Use this project as a learning base: read each file, run it, and practise changing features yourself.
+https://www.themealdb.com/api/json/v1/1
+
+Main API operations:
+
+- List meal categories.
+- Filter meals by category.
+- Search meals by name.
+- Retrieve meal details by ID.
+- Retrieve a random meal.
+
+## Installation and Setup
+
+### Requirements
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or VS Code
+- Android emulator or a compatible device
+- Internet connection
+
+### Run the Application
+
+Clone the repository:
+
+```bash
+git clone https://github.com/anupkoirala1/mobile-app-final-2024691268.git
+```
+
+Open the project directory:
+
+```bash
+cd mobile-app-final-2024691268/recipe_explorer_flutter
+```
+
+Generate platform folders if they are not included:
+
+```bash
+flutter create . --platforms=android
+```
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Run the application:
+
+```bash
+flutter run
+```
+
+## Testing
+
+Run automated tests:
+
+```bash
+flutter test
+```
+
+Check code quality:
+
+```bash
+flutter analyze
+```
+
+## GitHub Repository
+
+https://github.com/anupkoirala1/mobile-app-final-2024691268
+
+## Student Information
+
+**Name:** Koirala Anup  
+**Student ID:** 2024691268
+
+**Project:** FlavorFind – Recipe Explorer  
+**Developed using:** Flutter and Dart
