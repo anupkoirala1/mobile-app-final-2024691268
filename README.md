@@ -1,59 +1,32 @@
 FlavorFind – Recipe Explorer
 
-A Flutter-Based Mobile Recipe Discovery Application
-
-Developed by: Koirala Anup
+Student Name: Koirala Anup
 Student ID: 2024691268
 Course: Mobile App Design – Flutter
 Semester: 2026-2
 
 ⸻
 
-1. Project Overview
+1. About the Project
 
-FlavorFind is a mobile recipe discovery application developed using Flutter and Dart as a final project for the Mobile App Design course.
+FlavorFind is a Flutter-based recipe discovery application developed for the Mobile App Design course.
 
-The application provides users with an intuitive platform to discover recipes, explore food categories, search for meals, view detailed cooking instructions, and manage their favorite recipes.
+The application allows users to browse food categories, discover recipes, search for meals, view cooking instructions, and save favorite recipes.
 
-FlavorFind retrieves recipe information from TheMealDB REST API and uses SharedPreferences to store favorite recipes locally on the device.
+It uses TheMealDB REST API for recipe data and SharedPreferences for local favorite storage.
 
-The project focuses on practical mobile application development, API integration, local data persistence, reusable UI components, and a clean user experience.
+2. Features
 
-2. Application Features
-
-Recipe Discovery
-
-* Browse food categories with images and names.
-* Explore meals based on selected categories.
-* Discover random recipes.
-* View detailed recipe information.
-
-Recipe Details
-
-* Display recipe images and names.
-* View category and area information.
-* Display ingredients and their measurements.
-* Read step-by-step cooking instructions.
-* Open YouTube recipe videos when available.
-
-Search Functionality
-
-* Search for recipes by meal name.
-* Display matching search results.
-* Show appropriate feedback when no results are found.
-
-Favorites Management
-
-* Add recipes to favorites.
-* Remove recipes from favorites.
-* Store favorite recipes locally using SharedPreferences.
-* Preserve saved favorites after restarting the application.
-
-User Interface and Experience
-
-* Clean and professional Material 3 interface.
+* Browse food categories.
+* Explore recipes by category.
+* View recipe details, ingredients, measurements, and instructions.
+* Search recipes by name.
+* Save and remove favorite recipes.
+* Keep favorites saved after restarting the app.
 * Home, Search, and Favorites navigation.
+* Random recipe discovery.
 * Light and dark themes.
+* YouTube recipe video links when available.
 * Loading indicators during API requests.
 * Error messages and retry functionality.
 * Pull-to-refresh support.
@@ -65,110 +38,89 @@ The following screenshots demonstrate the main application interfaces and featur
 
 Home Screen
 
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/home.png" alt="FlavorFind Home Screen" width="300">
+
 Recipe Categories
+
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/categories.png" alt="Recipe Categories Screen" width="300">
 
 Recipe Details
 
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/recipe_detail.png" alt="Recipe Details Screen" width="300">
+
 Search Screen
+
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/search.png" alt="Recipe Search Screen" width="300">
 
 Favorites Screen
 
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/favorites.png" alt="Favorites Screen" width="300">
+
 About Screen
 
-4. Technologies and Tools
+<img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/about.png" alt="About Screen" width="300">
+
+4. Technologies Used
 
 Technology	Purpose
-Flutter 3.50.2	Mobile application framework
+Flutter 3.50.2	Application framework
 Dart 3.14.2	Programming language
 TheMealDB API	Recipe data source
-HTTP	REST API communication
+HTTP	API communication
 SharedPreferences	Local favorites storage
-Material 3	UI components and theming
-Git	Version control
-GitHub	Source code hosting
+Material 3	User interface components and theming
+Git & GitHub	Version control and source code hosting
 
-5. Project Architecture
+5. Project Structure
 
-The application follows a modular project structure that separates data models, API services, local storage, application screens, and reusable UI components.
+The application follows a modular project structure to organize its source code and resources.
 
-Project Directory Structure
-
-mobile-app-final-2024691268/
-│
+recipe_explorer_flutter/
 ├── android/
-├── assets/
 ├── ios/
-│
+├── assets/
 ├── lib/
 │   ├── models/
 │   ├── screens/
 │   ├── services/
 │   ├── widgets/
 │   └── main.dart
-│
 ├── screenshots/
 ├── test/
-│
-├── .gitignore
-├── .metadata
-├── analysis_options.yaml
 ├── pubspec.yaml
-├── pubspec.lock
 └── README.md
 
-Main Components
+Directory Description
 
-Models
+* android/ – Android platform configuration.
+* ios/ – iOS platform configuration.
+* assets/ – Application assets and resources.
+* lib/models/ – Data models.
+* lib/screens/ – Application screens.
+* lib/services/ – API and application services.
+* lib/widgets/ – Reusable UI components.
+* screenshots/ – Application screenshots.
+* test/ – Automated application tests.
 
-* Represent application data, including meals and categories.
-* Handle JSON data parsing.
+6. API Information
 
-Services
-
-* Manage communication with TheMealDB API.
-* Handle local favorite data storage.
-
-Screens
-
-* Implement the main application interfaces.
-* Manage navigation and user interactions.
-
-Widgets
-
-* Provide reusable UI components.
-* Help maintain consistency across application screens.
-
-Assets
-
-* Store application resources, including images.
-
-Tests
-
-* Verify model-related functionality and application behavior.
-
-6. API Integration
-
-FlavorFind integrates with TheMealDB, a REST API that provides meal and recipe information.
+FlavorFind uses the TheMealDB REST API to retrieve recipe information.
 
 API Base URL:
 
 https://www.themealdb.com/api/json/v1/1
 
-API Operations Used
+The API provides:
 
-* Retrieve available meal categories.
-* Filter meals by category.
-* Search meals by name.
-* Retrieve detailed meal information using meal IDs.
-* Retrieve random meal suggestions.
-
-The application uses HTTP requests to retrieve data and processes JSON responses for presentation in the user interface.
+* Recipe categories.
+* Meal search.
+* Category-based recipe filtering.
+* Recipe details and ingredients.
+* Random recipe discovery.
 
 7. Installation and Setup
 
-Prerequisites
-
-Before running the project, ensure that the following are installed:
+Requirements
 
 * Flutter SDK 3.50.2 or compatible version.
 * Dart SDK.
@@ -176,62 +128,56 @@ Before running the project, ensure that the following are installed:
 * Android emulator or physical Android device.
 * Internet connection.
 
-Step 1: Clone the Repository
+Clone the Repository
 
 git clone https://github.com/anupkoirala1/mobile-app-final-2024691268.git
 
-Step 2: Open the Project Directory
+Open the Project
 
 cd mobile-app-final-2024691268
 
-Step 3: Install Dependencies
+Install Dependencies
 
 flutter pub get
 
-Step 4: Run the Application
+Run the Application
 
 flutter run
 
-Make sure an Android emulator or compatible physical device is connected before running the application.
+8. Testing
 
-8. Testing and Code Analysis
-
-The project includes automated tests for meal and category model functionality.
-
-Run Automated Tests
+Automated tests can be executed using:
 
 flutter test
 
-Run Static Code Analysis
+To analyze the project for potential issues, run:
 
 flutter analyze
 
-These commands help verify application functionality and identify potential code issues.
+9. GitHub Repository
 
-9. Repository Information
+Project: FlavorFind – Recipe Explorer
 
-GitHub Repository:
+Repository URL:
+https://github.com/anupkoirala1/mobile-app-final-2024691268
 
-FlavorFind – Recipe Explorer
+Repository Visibility: Public
 
-The repository contains the Flutter source code, platform-specific project files, application screenshots, automated tests, dependency configuration, and project documentation.
+10. Student Information
 
-10. Student and Project Information
-
-Field	Details
+Field	Information
 Student Name	Koirala Anup
 Student ID	2024691268
 Project Title	FlavorFind – Recipe Explorer
 Course	Mobile App Design – Flutter
-Academic Semester	2026-2
-Framework	Flutter 3.50.2
-Programming Language	Dart 3.14.2
+Framework	Flutter
+Programming Language	Dart
+Flutter Version	3.50.2
+Dart Version	3.14.2
 API	TheMealDB REST API
 Version Control	Git and GitHub
-Repository Visibility	Public
 
 ⸻
 
-End of Project Documentation
-
+FlavorFind – Recipe Explorer
 Developed as a final project for the Mobile App Design course.
