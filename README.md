@@ -17,6 +17,8 @@ The application uses TheMealDB REST API to retrieve recipe information and Share
 
 Users can browse food categories, search for meals, view detailed cooking instructions, and manage their favorite recipes through a simple and user-friendly interface.
 
+⸻
+
 2. Application Features
 
 * Browse Categories: Explore different food and recipe categories.
@@ -34,45 +36,25 @@ Users can browse food categories, search for meals, view detailed cooking instru
 * Pull to Refresh: Refresh recipe content.
 * About Screen: Display application and student information.
 
+⸻
+
 3. Application Screenshots
 
 The following screenshots demonstrate the main screens and functionality of FlavorFind.
 
 3.1 Home Screen
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/home.png" width="700" alt="FlavorFind Home Screen">
-</p>
-
 3.2 Recipe Categories
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/categories.png" width="700" alt="Recipe Categories Screen">
-</p>
 
 3.3 Recipe Details
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/recipe_detail.png" width="700" alt="Recipe Details Screen">
-</p>
-
 3.4 Search Screen
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/search.png" width="700" alt="Recipe Search Screen">
-</p>
 
 3.5 Favorites Screen
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/favorites.png" width="700" alt="Favorites Screen">
-</p>
-
 3.6 About Screen
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anupkoirala1/mobile-app-final-2024691268/main/screenshots/about.png" width="700" alt="About Screen">
-</p>
+⸻
 
 4. Technologies and Tools
 
@@ -86,9 +68,13 @@ Material 3	User interface and theming
 Git	Version control
 GitHub	Source code hosting
 
+⸻
+
 5. Project Architecture
 
 The project follows a modular structure to organize application screens, data models, services, reusable widgets, and tests.
+
+Project Directory Structure
 
 mobile-app-final-2024691268/
 │
@@ -129,6 +115,8 @@ lib/widgets/	Reusable UI components
 screenshots/	Application screenshots
 test/	Automated tests
 
+⸻
+
 6. API Integration
 
 FlavorFind integrates with TheMealDB REST API to retrieve recipe-related information.
@@ -146,6 +134,8 @@ The application uses the API for:
 * Discovering random meals.
 
 API requests are handled through the HTTP package.
+
+⸻
 
 7. Installation and Setup
 
@@ -173,6 +163,8 @@ Step 4: Run the Application
 
 flutter run
 
+⸻
+
 8. Testing and Code Analysis
 
 Automated tests are included in the project to check application functionality.
@@ -189,6 +181,8 @@ flutter analyze
 
 This command checks the project for potential errors, warnings, and code quality issues.
 
+⸻
+
 9. GitHub Repository
 
 Field	Details
@@ -196,6 +190,8 @@ Project Name	FlavorFind – Recipe Explorer
 Repository	GitHub Repository
 Repository Visibility	Public
 Version Control	Git
+
+⸻
 
 10. Student Information
 
