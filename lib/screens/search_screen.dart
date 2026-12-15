@@ -28,9 +28,11 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Timer? _debounce;
   Future<List<Meal>>? _searchFuture;
+
   String _query = '';
   bool _searched = false;
 
+  // Search only when at least 3 characters are entered.
   void _search(String value) {
     _debounce?.cancel();
 
@@ -42,8 +44,10 @@ class _SearchScreenState extends State<SearchScreen> {
       _searchFuture = null;
     });
 
-    if (query.isEmpty) return;
+    // Show validation message without calling the API.
+    if (query.length < 3) return;
 
+    // Debounce search to avoid unnecessary API requests.
     _debounce = Timer(const Duration(milliseconds: 450), () {
       if (!mounted || _controller.text.trim() != query) return;
 
@@ -56,7 +60,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> _retry() async {
     final query = _controller.text.trim();
 
-    if (query.isEmpty) return;
+    if (query.length < 3) return;
 
     _debounce?.cancel();
 
@@ -171,8 +175,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 ? _SearchWelcome(
                     onSuggestionTap: (value) {
                       _controller.text = value;
-                      _controller.selection =
-                          TextSelection.collapsed(
+                      _controller.selection = TextSelection.collapsed(
                         offset: value.length,
                       );
                       _search(value);
@@ -188,6 +191,20 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _buildResults(ThemeData theme) {
     final colors = theme.colorScheme;
     final future = _searchFuture;
+
+    // Display message if fewer than 3 characters are entered.
+    if (_query.length < 3) {
+      return Center(
+        child: Text(
+          'Type at least 3 letters',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      );
+    }
 
     if (future == null) {
       return const Center(
